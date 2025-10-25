@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Daftar Produk</title>
+</head>
+
+<body>
+    <h1>Daftar Produk</h1>
+
+    <!-- Form Search -->
+    <form method="GET" action="{{ route('products.index') }}">
+        <input type="text" name="keyword" placeholder="Cari produk..." value="{{ $keyword ?? '' }}">
+        <button type="submit">Cari</button>
+    </form>
+    {{-- optional --}}
+    <ul>
+        @foreach ($products as $product)
+            <li>{{ $product->name }} - Rp. {{ number_format($product->price, 0, ',', '.') }} - Stok:
+                {{ $product->stock }}</li>
+        @endforeach
+    </ul>
+    <!-- Pagination -->
+    {{ $products->links() }}
+</body>
+
+</html>
